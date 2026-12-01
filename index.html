@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DOEbat · accès pilotes</title>
+<style>
+  :root { --encre: #172033; --jaune: #f2b705; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--encre); color: #fff; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; padding: 16px; box-sizing: border-box; }
+  main { max-width: 440px; text-align: center; }
+  b { display: block; font-size: 28px; letter-spacing: .02em; margin-bottom: 8px; }
+  b span { color: var(--jaune); }
+  p { margin: 8px 0; color: #d7dce6; }
+  a { display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 10px; background: var(--jaune); color: var(--encre); font-weight: 700; text-decoration: none; }
+  a[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <b>DOE<span>bat</span></b>
+  <p id="msg">Ouverture de DOEbat…</p>
+  <a id="aller" href="#" hidden>Ouvrir DOEbat</a>
+</main>
+<script>
+  // Adresse fixe pour les entreprises pilotes : elle renvoie vers le site d'essai du moment (lien mis à jour à chaque redémarrage)
+  fetch("lien.json?t=" + Date.now(), { cache: "no-store" })
+    .then((r) => r.json())
+    .then((d) => {
+      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(d.lien || "")) throw new Error("lien");
+      const a = document.getElementById("aller");
+      a.href = d.lien; a.hidden = false;
+      location.replace(d.lien + location.hash);
+    })
+    .catch(() => { document.getElementById("msg").textContent = "DOEbat redémarre : réessayez dans une minute."; });
+</script>
+</body>
+</html>
