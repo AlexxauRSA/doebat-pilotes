@@ -24,8 +24,10 @@
 </main>
 <script>
   // Adresse fixe pour les entreprises pilotes : elle renvoie vers le site d'essai du moment (lien mis à jour à chaque redémarrage)
-  fetch("lien.json?t=" + Date.now(), { cache: "no-store" })
-    .then((r) => r.json())
+  // Lu d'abord à la source (le dépôt, à jour à la seconde) ; la copie publiée par GitHub Pages met quelques minutes à suivre
+  const lire = (url, opts) => fetch(url, { cache: "no-store", ...opts }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  lire("https://api.github.com/repos/AlexxauRSA/doebat-pilotes/contents/lien.json?t=" + Date.now(), { headers: { Accept: "application/vnd.github.raw+json" } })
+    .catch(() => lire("lien.json?t=" + Date.now()))
     .then((d) => {
       if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(d.lien || "")) throw new Error("lien");
       const a = document.getElementById("aller");
