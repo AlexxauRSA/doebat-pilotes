@@ -29,7 +29,7 @@
   lire("https://api.github.com/repos/AlexxauRSA/doebat-pilotes/contents/lien.json?t=" + Date.now(), { headers: { Accept: "application/vnd.github.raw+json" } })
     .catch(() => lire("lien.json?t=" + Date.now()))
     .then((d) => {
-      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(d.lien || "")) throw new Error("lien");
+      if (!/^https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com\/?$/.test(d.lien || "")) throw new Error("lien");
       const a = document.getElementById("aller");
       a.href = d.lien; a.hidden = false;
       location.replace(d.lien + location.hash);
